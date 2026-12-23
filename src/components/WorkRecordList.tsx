@@ -2198,6 +2198,12 @@ export const WorkRecordList: React.FC<WorkRecordListProps> = ({
                   const client = clients.find((c) => c.id === record.clientId);
                   const invoice = getInvoiceForRecord(record.id);
                   const timesheet = getTimesheetForRecord(record.id);
+                  const invoiceAmount = typeof invoice?.totalAmount === 'number' && Number.isFinite(invoice.totalAmount)
+                    ? invoice.totalAmount
+                    : typeof invoice?.workingDays === 'number' && typeof invoice.dailyRate === 'number' &&
+                      Number.isFinite(invoice.workingDays * invoice.dailyRate)
+                    ? invoice.workingDays * invoice.dailyRate
+                    : null;
                   
                   // Debug logging
                   if (invoice || timesheet) {
@@ -2242,6 +2248,11 @@ export const WorkRecordList: React.FC<WorkRecordListProps> = ({
                                 <Clock size={14} />
                                 {record.workingDays.length} days
                               </span>
+                              {invoiceAmount !== null && (
+                                <span>
+                                  {invoiceAmount.toLocaleString()}{client?.currency ? ` ${client.currency}` : ''}
+                                </span>
+                              )}
                             </div>
                           </div>
                         </div>

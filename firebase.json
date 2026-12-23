@@ -7,6 +7,7 @@
     "rules": "storage.rules"
   },
   "hosting": {
+    "site": "smart-invoice-16f95",
     "public": "dist",
     "ignore": [
       "firebase.json",
